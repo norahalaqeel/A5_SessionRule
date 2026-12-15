@@ -30,4 +30,13 @@ class SessionRulesTest {
     	boolean result = rules.isLateCancellation(now,start);
     	assertFalse(result);
     }
+    @Test
+    void cancelExactlyFourHoursBeforeStart_isNotLate() {
+    	SessionRules rules = new SessionRules();
+    	LocalDateTime start = LocalDateTime.of(2026, 12, 15, 16,0);
+    	LocalDateTime now = start.minusHours(4);
+    	
+    	boolean result = rules.isLateCancellation(now,start);
+    	assertFalse(result);
+    }
 }
