@@ -19,4 +19,9 @@ public class SessionRulesBr03Test {
     	SessionRules rules = new SessionRules();
     	assertDoesNotThrow(() -> rules.checkWeeklyLimit(0,120));
     }
+    @Test
+    void negativeMinutes_ThrowIllegalArgument() {
+    	SessionRules rules = new SessionRules();
+    	assertThrows(IllegalArgumentException.class,() -> rules.checkWeeklyLimit(-1,120));
+    }
 }
