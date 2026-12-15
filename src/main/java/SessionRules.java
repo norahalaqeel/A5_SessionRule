@@ -19,6 +19,9 @@ public class SessionRules {
     		   if (minutes < 30) {
     		       throw new RuleViolationException("INVALID_DURATION", " is too short");
     		   }
+    		   if (minutes > 120) {
+    			   throw new RuleViolationException("INVALID_DURATION", "Duration is too long");
+    			}
     		}
       
 
