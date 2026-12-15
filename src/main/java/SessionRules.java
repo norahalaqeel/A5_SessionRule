@@ -9,6 +9,8 @@ import java.time.Duration;
  * Only the owner of a rule changes that rule's method.
  */
 public class SessionRules {
+	
+	private static final int WEEKLY_LIMIT_MINUTES = 300;
 	private static final int MIN_DURATION = 30;
 	private static final int MAX_DURATION = 120;
 	
@@ -37,8 +39,18 @@ public class SessionRules {
 
     /** BR-03: booked + new must be 300 minutes or less. Error: WEEKLY_LIMIT_EXCEEDED. */
     public void checkWeeklyLimit(int bookedMinutes, int newMinutes) {
+    	if(bookedMinutes < 0 || newMinutes < 0) {
+    		throw new IllegalArgumentException("Minutes cannot be negative");
+    	}
+    	
+    	if(bookedMinutes + newMinutes > WEEKLY_LIMIT_MINUTES) {
+    	throw new RuleViolationException(
+	    		"WEEKLY_LIMIT_EXCEEDED",
+	    		"Weekly limit exceeded");
+    	}
         // stub
     }
+  
 
     /** BR-02: the subject must be in the tutor's verified subjects (case ignored). Error: TUTOR_NOT_VERIFIED. */
     public void checkTutorVerified(Set<String> verifiedSubjects, String subject) {
