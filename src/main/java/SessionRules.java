@@ -1,6 +1,7 @@
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Set;
+import java.time.Duration;
 
 /**
  * A5 Session Rules. Every method is an empty stub.
@@ -10,9 +11,12 @@ import java.util.Set;
 public class SessionRules {
 	private static final int MIN_DURATION = 30;
 	private static final int MAX_DURATION = 120;
+	
+	private static final Duration LATE_CANCEL_WINDOW = Duration.ofHours(4);
+
     /** BR-06 (whole team, Day 2): true if the start is less than 4 hours away. */
     public boolean isLateCancellation(LocalDateTime now, LocalDateTime start) {
-        return false; // stub
+        return Duration.between(now,start).compareTo(LATE_CANCEL_WINDOW) < 0;
     }
 
     /** BR-05: a session lasts 30 to 120 minutes, both ends allowed. Error: INVALID_DURATION. */
