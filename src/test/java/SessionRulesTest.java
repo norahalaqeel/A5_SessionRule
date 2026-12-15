@@ -1,4 +1,5 @@
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 
 import java.time.LocalDateTime;
 
@@ -19,5 +20,23 @@ class SessionRulesTest {
 
         // Assert
         assertTrue(result, "Cancelling 3 hours before start should be late");
+    }
+    @Test
+    void cancelFiveHoursBeforeStart_isNotLate() {
+    	SessionRules rules = new SessionRules();
+    	LocalDateTime start = LocalDateTime.of(2026, 12, 15, 16,0);
+    	LocalDateTime now = start.minusHours(5);
+    	
+    	boolean result = rules.isLateCancellation(now,start);
+    	assertFalse(result);
+    }
+    @Test
+    void cancelExactlyFourHoursBeforeStart_isNotLate() {
+    	SessionRules rules = new SessionRules();
+    	LocalDateTime start = LocalDateTime.of(2026, 12, 15, 16,0);
+    	LocalDateTime now = start.minusHours(4);
+    	
+    	boolean result = rules.isLateCancellation(now,start);
+    	assertFalse(result);
     }
 }
