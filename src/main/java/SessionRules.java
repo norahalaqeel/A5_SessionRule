@@ -9,6 +9,8 @@ import java.time.Duration;
  * Only the owner of a rule changes that rule's method.
  */
 public class SessionRules {
+	private static final int MIN_DURATION = 30;
+	private static final int MAX_DURATION = 120;
 	
 	private static final Duration LATE_CANCEL_WINDOW = Duration.ofHours(4);
 
@@ -19,8 +21,14 @@ public class SessionRules {
 
     /** BR-05: a session lasts 30 to 120 minutes, both ends allowed. Error: INVALID_DURATION. */
     public void validateDuration(int minutes) {
-        // stub
-    }
+    	if (minutes < MIN_DURATION) {
+    		       throw new RuleViolationException("INVALID_DURATION", " is too short");
+    		   }
+    	if (minutes > MAX_DURATION) {
+    			   throw new RuleViolationException("INVALID_DURATION", "Duration is too long");
+    			}
+    		}
+      
 
     /** BR-04: the start must be at least 2 hours after now. Error: TOO_LATE. */
     public void checkNotice(LocalDateTime now, LocalDateTime start) {
