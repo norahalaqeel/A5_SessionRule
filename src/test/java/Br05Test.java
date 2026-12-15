@@ -12,4 +12,9 @@ public class Br05Test {
 	   SessionRules rules = new SessionRules();
 	   assertDoesNotThrow(() -> rules.validateDuration(30));
 }
+	@Test
+	void duration120Minutes_isAccepted() {
+	   SessionRules rules = new SessionRules();
+	   assertDoesNotThrow(() -> rules.validateDuration(120));
+	}
 }
