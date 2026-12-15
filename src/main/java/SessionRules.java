@@ -8,6 +8,8 @@ import java.util.Set;
  * Only the owner of a rule changes that rule's method.
  */
 public class SessionRules {
+	
+	private static final int WEEKLY_LIMIT_MINUTES = 300;
 
     /** BR-06 (whole team, Day 2): true if the start is less than 4 hours away. */
     public boolean isLateCancellation(LocalDateTime now, LocalDateTime start) {
@@ -30,7 +32,7 @@ public class SessionRules {
     		throw new IllegalArgumentException("Minutes cannot be negative");
     	}
     	
-    	if(bookedMinutes + newMinutes > 300) {
+    	if(bookedMinutes + newMinutes > WEEKLY_LIMIT_MINUTES) {
     	throw new RuleViolationException(
 	    		"WEEKLY_LIMIT_EXCEEDED",
 	    		"Weekly limit exceeded");
